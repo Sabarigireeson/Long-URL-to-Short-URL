@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snip — Shorten any URL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark">✂</span>
+      <span class="logo-text">snip</span>
+      <span class="logo-sep">|</span>
+      <span class="logo-sub">URL Shortener</span>
+    </div>
+
+  </header>
+
+  <main>
+    <section id="heroSection" class="hero">
+      <h1 class="hero-headline">Long URLs,<br /><em>snipped short.</em></h1>
+      <p class="hero-sub">Paste any URL and get a clean, shareable link instantly.</p>
+
+      <div class="input-card">
+        <div class="input-row">
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="https://your-very-long-url.com/goes/here"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="shortenBtn" onclick="shortenURL()">
+            <span class="btn-label">Snip it</span>
+            <span class="btn-icon">✂</span>
+          </button>
+        </div>
+        <div id="notification" class="notification hidden"></div>
+      </div>
+    </section>
+
+    <!-- Result card -->
+    <section id="resultSection" class="result-section hidden">
+      <div class="result-card">
+
+        <div class="result-body">
+
+          <!-- LEFT 50% — link info -->
+          <div class="result-left">
+            <div class="result-badge-container">
+              <span class="result-badge">✓ Snipped</span>
+            </div>
+
+            <div class="result-short-row">
+              <a id="shortUrlLink" href="#" target="_blank" class="short-url-link"></a>
+              <button class="copy-btn" onclick="copyURL()" title="Copy to clipboard">
+                <span id="copyLabel">Copy</span>
+              </button>
+            </div>
+
+            <div class="result-original">
+              <span class="result-label">Original URL</span>
+              <a id="originalUrl" href="#" target="_blank" class="result-value original-url-link"></a>
+            </div>
+          </div>
+
+          <!-- DIVIDER -->
+          <div class="result-divider"></div>
+
+          <!-- RIGHT 50% — QR -->
+          <div class="result-right">
+            <span class="result-label">QR Code</span>
+            <img id="qrImage" src="" alt="QR Code" class="qr-img" />
+            <a id="qrDownload" href="" download="qr.png" class="qr-download">↓ Download</a>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="snip-another" onclick="resetForm()">Snip another URL →</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Project: Long URL to Short URL</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
